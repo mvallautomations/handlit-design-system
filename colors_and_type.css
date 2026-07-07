@@ -1,0 +1,164 @@
+/* ============================================================
+   handlit — Design Tokens & Base Classes (colors_and_type.css)
+   Source of truth: handlit-os/apps/handlit-landing/design.md
+   Dark (Midnight) is the DEFAULT handlit theme; light = Parchment.
+   Turquoise #4ECDC4 is handlit's signature accent — handlit ONLY,
+   never for mid·voyage or brand-neutral tooling.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+:root {
+  /* --- DARK MODE (Default handlit Theme) --- */
+  --bg-base:          #18171A;  /* Deep midnight canvas - page background */
+  --bg-surface:       #201F22;  /* Panels, cards, container surfaces */
+  --bg-elevated:      #2A292D;  /* Nested cards, tooltips, dialogs */
+
+  --ink-primary:      #F0EDE7;  /* High contrast readable copy */
+  --ink-secondary:    #A8A49C;  /* Secondary desc tags and paragraphs */
+  --ink-muted:        #8B8784;  /* Muted timestamps, code captions, nav links */
+  --ink-ghost:        #706C69;  /* Inactive or low priority metadata text */
+
+  --accent-turquoise: #4ECDC4;  /* The handlit signature brand turquoise */
+  --accent-hover:     #3dbab1;  /* Hover state for links and active tabs */
+  --accent-warning:   #E07A61;  /* Terracotta accent for alerts / pulse state */
+
+  --border-subtle:    rgba(240, 237, 231, 0.08);
+  --border-light:     rgba(240, 237, 231, 0.14);
+  --border-medium:    rgba(240, 237, 231, 0.24);
+
+  --font-display:     "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body:        "DM Sans", system-ui, sans-serif;
+  --font-serif:       "DM Serif Display", Georgia, serif;
+  --font-mono:        "JetBrains Mono", Menlo, monospace;
+
+  --r-sm:             4px;      /* Buttons, tags, inputs */
+  --r-md:             8px;      /* Micro UI containers */
+  --r-lg:             16px;     /* Core feature cards */
+  --r-xl:             32px;     /* Floating islands, page blocks */
+
+  --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce:      cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition:       all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  /* --- LIGHT MODE (Parchment Canvas) — never pure #FFFFFF --- */
+  --bg-base:          #EDEAE3;
+  --bg-surface:       #F5F2EB;
+  --bg-elevated:      #FAF8F4;
+
+  --ink-primary:      #18171A;
+  --ink-secondary:    #5A5855;
+  --ink-muted:        #9B978F;
+  --ink-ghost:        #888480;
+
+  --accent-turquoise: #46bbb7;
+  --accent-hover:     #3ca39f;
+  --accent-warning:   #C85A3C;
+
+  --border-subtle:    rgba(24, 23, 26, 0.08);
+  --border-light:     rgba(24, 23, 26, 0.14);
+  --border-medium:    rgba(24, 23, 26, 0.24);
+}
+
+/* ---------- Base ---------- */
+body {
+  background-color: var(--bg-base);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+/* Ghost word — handlit variant: bold italic serif, turquoise.
+   Exactly ONE per headline, never in body copy. */
+.ghost {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--accent-turquoise);
+}
+
+/* ---------- Buttons ---------- */
+.hl-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  background-color: var(--accent-turquoise);
+  color: var(--bg-base);
+  padding: 0.85rem 1.85rem;
+  border-radius: var(--r-sm);
+  font-weight: 700; text-decoration: none;
+  border: 1px solid var(--accent-turquoise);
+  font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.02em;
+  cursor: pointer; transition: var(--transition);
+}
+.hl-btn:hover {
+  transform: scale(1.03) translateY(-1px);
+  box-shadow: 0 4px 20px rgba(78, 205, 196, 0.15);
+}
+.hl-btn-outline {
+  background-color: transparent;
+  border-color: var(--border-medium);
+  color: var(--ink-primary);
+}
+.hl-btn-outline:hover { background-color: var(--border-subtle); border-color: var(--ink-primary); }
+
+/* ---------- Micro-copy / labels ---------- */
+.hl-tag {
+  font-family: var(--font-mono); font-size: 0.75rem;
+  color: var(--accent-turquoise);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.hl-kicker {
+  font-family: var(--font-mono); font-size: 0.8rem;
+  color: var(--accent-turquoise);
+  text-transform: uppercase; letter-spacing: 0.15em;
+}
+
+/* ---------- Cards & corner brackets ---------- */
+.hl-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  transition: var(--transition);
+}
+.hl-card:hover { border-color: var(--accent-turquoise); transform: translateY(-4px); }
+
+.bracketed { position: relative; padding: 1rem; }
+.bracketed::before, .bracketed::after {
+  content: ""; position: absolute; width: 8px; height: 8px;
+  border-color: var(--accent-turquoise); border-style: solid;
+}
+.bracketed::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.bracketed::after  { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+/* ---------- Metric box ---------- */
+.metric-value {
+  font-family: var(--font-mono); font-size: 2.2rem; font-weight: 800;
+  color: var(--ink-primary); line-height: 1;
+}
+.metric-label {
+  font-family: var(--font-mono); font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+/* ---------- Status ---------- */
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background-color: var(--accent-turquoise);
+  box-shadow: 0 0 8px var(--accent-turquoise);
+  animation: hl-status-pulse 2s infinite;
+}
+@keyframes hl-status-pulse {
+  0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; }
+}

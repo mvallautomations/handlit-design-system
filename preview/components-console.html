@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Execution Console" subtitle="Mono telemetry log — pulse dot, timestamps, ok/warn states" viewport="700x210" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; }
+  .console { background: rgba(0,0,0,0.25); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 16px; font-family: var(--font-mono); font-size: 0.75rem; max-width: 560px; }
+  .hd { display: flex; align-items: center; gap: 8px; color: var(--ink-muted); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--border-subtle); padding-bottom: 9px; margin-bottom: 9px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-turquoise); }
+  .console div.row { margin-bottom: 5px; }
+  .t { color: var(--ink-muted); margin-right: 8px; }
+  .ok { color: var(--accent-turquoise); }
+  .warn { color: var(--accent-warning); }
+</style>
+</head>
+<body>
+  <div class="console">
+    <div class="hd"><span class="dot"></span><span>speed-to-lead // execution log</span></div>
+    <div class="row"><span class="t">[00:00:01]</span>FORM TRIGGER — lead received: Maria Santos</div>
+    <div class="row"><span class="t">[00:00:02]</span><span class="ok">SCORE RETURNED: 8/10 — reply drafted in brand voice</span></div>
+    <div class="row"><span class="t">[00:00:02]</span><span class="ok">DATA TABLE "leads" — CRM row written first</span></div>
+    <div class="row"><span class="t">[00:00:03]</span><span class="warn">ROUTE: NURTURE — softer email, lead held for follow-up</span></div>
+  </div>
+</body>
+</html>

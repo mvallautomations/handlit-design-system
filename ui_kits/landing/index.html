@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<!-- @dsCard group="UI Kit - Landing" name="handlit Landing Page" subtitle="Hero, discovery voice agent, 3-tier systems grid, case studies" viewport="1280x800" -->
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Custom AI systems, workflow automations, and operating systems built for solo founders and SMBs. Handled from audit to documentation by Mishael Vallar.">
+    <title>Handlit — Custom AI Systems & Automations</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* --- Dark Theme (Default) --- */
+            --bg-base: #18171A;
+            --bg-surface: #201F22;
+            --bg-elevated: #2A292D;
+            --ink-primary: #F0EDE7;
+            --ink-secondary: #A8A49C;
+            --ink-muted: #8B8784;
+            --accent-turquoise: #4ECDC4;
+            --accent-hover: #3dbab1;
+            --border-subtle: rgba(240, 237, 231, 0.08);
+            --border-light: rgba(240, 237, 231, 0.14);
+            --border-medium: rgba(240, 237, 231, 0.24);
+            
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-serif: 'DM Serif Display', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --r-sm: 4px;
+            --r-md: 8px;
+            --r-lg: 16px;
+            --r-xl: 32px;
+            
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        [data-theme="light"] {
+            /* --- Light Theme (Parchment) --- */
+            --bg-base: #EDEAE3;
+            --bg-surface: #F5F2EB;
+            --bg-elevated: #FAF8F4;
+            --ink-primary: #18171A;
+            --ink-secondary: #5A5855;
+            --ink-muted: #9B978F;
+            --accent-turquoise: #46bbb7;
+            --accent-hover: #3ca39f;
+            --border-subtle: rgba(24, 23, 26, 0.08);
+            --border-light: rgba(24, 23, 26, 0.14);
+            --border-medium: rgba(24, 23, 26, 0.24);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--ink-primary);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Fixed noise overlay for analog print texture */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            content: "";
+            opacity: 0.035;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        /* 5 Vertical drafting lines */
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1200px;
+            height: 100vh;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.4;
+        }
+
+        .grid-line {
+            width: 1px;
+            height: 100%;
+            background-color: var(--border-subtle);
+        }
+
+        /* Ghost word signature style */
+        .ghost {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-style: italic;
+            color: var(--accent-turquoise);
+        }
+
+        /* Containers */
+        .container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+            z-index: 2;
+        }
+
+        /* Nav Bar - Floating Island */
+        header {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 3rem);
+            max-width: 1100px;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-island {
+            background-color: rgba(32, 31, 34, 0.45);
+            border: 1px solid var(--border-subtle);
+            border-radius: 99px;
+            padding: 0.75rem 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: var(--transition);
+        }
+
+        [data-theme="light"] .nav-island {
+            background-color: rgba(245, 242, 235, 0.65);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            height: 24px;
+        }
+
+        .logo-img {
+            height: 24px;
+            width: auto;
+        }
+
+        .logo-fallback {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--accent-turquoise);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--ink-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--ink-primary);
+            transform: translateY(-1px);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--ink-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.35rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .theme-toggle-btn:hover {
+            color: var(--ink-primary);
+            background-color: var(--border-subtle);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 8rem;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: absolute;
+            bottom: 10%;
+            left: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.06) 0%, rgba(24, 23, 26, 0) 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        [data-theme="light"] .hero-glow {
+            background: radial-gradient(circle, rgba(70, 187, 183, 0.08) 0%, rgba(237, 234, 227, 0) 70%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.04em;
+            margin-bottom: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--ink-secondary);
+            max-width: 550px;
+            margin-bottom: 3rem;
+        }
+
+        /* Button - Magnetic / sliding hover */
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--accent-turquoise);
+            color: var(--bg-base);
+            padding: 0.85rem 1.85rem;
+            border-radius: var(--r-sm);
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid var(--accent-turquoise);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .btn:hover {
+            transform: scale(1.03) translateY(-1px);
+            box-shadow: 0 4px 20px rgba(78, 205, 196, 0.15);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--border-medium);
+            color: var(--ink-primary);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--border-subtle);
+            border-color: var(--ink-primary);
+        }
+
+        /* Discovery Voice Agent - Glassmorphism */
+        .discovery-agent {
+            padding: 8rem 0;
+            background: linear-gradient(180deg, rgba(24, 23, 26, 0) 0%, rgba(78, 205, 196, 0.01) 50%, rgba(24, 23, 26, 0) 100%);
+        }
+
+        .agent-container {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--r-lg);
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .agent-desc {
+            color: var(--ink-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .agent-steps {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .agent-steps li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--ink-primary);
+            font-size: 0.95rem;
+        }
+
+        .agent-steps li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-turquoise);
+            font-family: var(--font-mono);
+        }
+
+        /* Pulse voice widget */
+        .voice-widget {
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px dashed var(--border-medium);
+            border-radius: var(--r-md);
+            height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+            text-align: center;
+            gap: 1.5rem;
+        }
+
+        [data-theme="light"] .voice-widget {
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .pulse-btn {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background-color: rgba(78, 205, 196, 0.1);
+            border: 2px solid var(--accent-turquoise);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            animation: pulse-ring 2.2s infinite;
+        }
+
+        .pulse-btn:hover {
+            transform: scale(1.05);
+            background-color: rgba(78, 205, 196, 0.2);
+        }
+
+        .pulse-btn svg {
+            fill: var(--accent-turquoise);
+            transition: var(--transition);
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(78, 205, 196, 0.45); }
+            70% { box-shadow: 0 0 0 16px rgba(78, 205, 196, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(78, 205, 196, 0); }
+        }
+
+        .voice-status {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-turquoise);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* 3-Tier Value Props - Software Micro-UIs */
+        .features-section {
+            padding: 8rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--r-lg);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            overflow: hidden;
+            min-height: 480px;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-turquoise);
+            transform: translateY(-4px);
+        }
+
+        .feature-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-turquoise);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--ink-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .micro-ui-container {
+            background-color: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--r-md);
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            margin-top: auto;
+        }
+
+        [data-theme="light"] .micro-ui-container {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        /* Micro UI 1: Telemetry Typewriter */
+        .typewriter-feed {
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--ink-primary);
+            text-align: left;
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-turquoise);
+            margin-right: 0.5rem;
+            animation: pulse-dot-anim 1.5s infinite;
+        }
+
+        @keyframes pulse-dot-anim {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        /* Micro UI 2: Diagnostic Shuffler */
+        .shuffler-stack {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shuffler-item {
+            position: absolute;
+            width: 70%;
+            height: 80px;
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-light);
+            border-radius: var(--r-sm);
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .shuffler-item:nth-child(1) {
+            transform: translateY(-12px) scale(0.9);
+            z-index: 10;
+            opacity: 0.5;
+        }
+
+        .shuffler-item:nth-child(2) {
+            transform: translateY(0) scale(0.95);
+            z-index: 20;
+            opacity: 0.8;
+        }
+
+        .shuffler-item:nth-child(3) {
+            transform: translateY(12px) scale(1);
+            z-index: 30;
+            border-color: var(--accent-turquoise);
+        }
+
+        .shuffler-item-title {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--accent-turquoise);
+        }
+
+        .shuffler-item-desc {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Micro UI 3: Scheduler Grid */
+        .scheduler-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            padding: 1.25rem;
+            height: 100%;
+            align-content: center;
+        }
+
+        .scheduler-day {
+            border: 1px solid var(--border-subtle);
+            border-radius: 2px;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--ink-muted);
+            transition: var(--transition);
+        }
+
+        .scheduler-day.active {
+            border-color: var(--accent-turquoise);
+            background-color: rgba(78, 205, 196, 0.08);
+            color: var(--accent-turquoise);
+            font-weight: 700;
+        }
+
+        .scheduler-day:hover {
+            border-color: var(--ink-primary);
+        }
+
+        /* Tech brackets helper class */
+        .bracketed {
+            position: relative;
+            padding: 1rem;
+        }
+
+        .bracketed::before, .bracketed::after {
+            content: "";
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: var(--accent-turquoise);
+            border-style: solid;
+        }
+
+        .bracketed::before {
+            top: 0;
+            left: 0;
+            border-width: 1px 0 0 1px;
+        }
+
+        .bracketed::after {
+            bottom: 0;
+            right: 0;
+            border-width: 0 1px 1px 0;
+        }
+
+        /* Case Study Teaser */
+        .case-study {
+            padding: 8rem 0;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .case-tag {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-turquoise);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+        }
+
+        .case-desc {
+            color: var(--ink-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .case-results-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--r-lg);
+            padding: 3rem;
+        }
+
+        .case-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .metric-box {
+            text-align: left;
+        }
+
+        .metric-value {
+            font-family: var(--font-mono);
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--ink-primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Footer */
+        footer {
+            padding: 5rem 0;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--ink-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-branding {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--ink-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-turquoise);
+            box-shadow: 0 0 8px var(--accent-turquoise);
+            animation: status-pulse 2s infinite;
+        }
+
+        @keyframes status-pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; box-shadow: 0 0 12px var(--accent-turquoise); }
+            100% { opacity: 0.4; }
+        }
+
+        /* Responsive design */
+        @media (max-width: 960px) {
+            .features-grid, .agent-container, .case-grid {
+                grid-template-columns: 1fr;
+                gap: 3.5rem;
+            }
+            .hero {
+                padding-bottom: 5rem;
+            }
+            h1 {
+                font-size: 2.75rem;
+            }
+            header {
+                width: 100%;
+                top: 0;
+            }
+            .nav-island {
+                border-radius: 0;
+                border-width: 0 0 1px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed drafting lines for design aesthetic -->
+    <div class="grid-lines">
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+        <div class="grid-line"></div>
+    </div>
+
+    <!-- Background texture SVG noise overlay -->
+    <svg class="noise-overlay" xmlns="http://www.w3.org/2000/svg">
+        <filter id="noise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.07 0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#noise)"/>
+    </svg>
+
+    <!-- Navbar island -->
+    <header>
+        <div class="nav-island">
+            <div class="logo-container">
+                <!-- Inline logo markup using local logo.svg if exists, falls back to text -->
+                <object data="logo.svg" type="image/svg+xml" class="logo-img" id="svg-logo">
+                    <span class="logo-text">handlit</span>
+                </object>
+            </div>
+            <div class="nav-actions">
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#audit" id="nav-audit">Audit</a></li>
+                        <li><a href="#features" id="nav-features">Systems</a></li>
+                        <li><a href="#case" id="nav-case">Case</a></li>
+                    </ul>
+                </nav>
+                <!-- Theme Toggle selector button -->
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+                    <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Sun Icon by default -->
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 id="hero-title">Building systems that future-proof your <span class="ghost">business</span>.</h1>
+                <p class="hero-subtitle" id="hero-subtitle">I design and deploy automated workflows and tailored AI operating systems that capture client data, remove operational friction, and keep operations running cleanly.</p>
+                <div style="display: flex;">
+                    <a href="#audit" class="btn" id="hero-cta">Launch Discovery Audit</a>
+                    <a href="#features" class="btn btn-outline" id="hero-cta-secondary">Explore Systems</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discovery Voice Agent Section -->
+    <section id="audit" class="discovery-agent">
+        <div class="container">
+            <div class="agent-container">
+                <div>
+                    <h2 id="agent-title">Run a zero-friction workflow <span class="ghost">audit</span>.</h2>
+                    <p class="agent-desc">Experience my flagship Discovery Voice Agent. An interactive, 15-minute voice interview that reviews your business tools, records bottlenecks, and builds your custom operating assessment.</p>
+                    <ul class="agent-steps">
+                        <li>Identifies your top 3 operational waste loops</li>
+                        <li>Calculates your digital automation score</li>
+                        <li>Delivers a customized recommendation report directly to your inbox</li>
+                    </ul>
+                    <a href="#audit" class="btn" id="agent-start-btn">Start Audit Now</a>
+                </div>
+                <div class="voice-widget" id="voice-widget">
+                    <div class="pulse-btn" id="voice-pulse-btn">
+                        <!-- Mic Icon -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v1a7 7 0 0 1-14 0v-1"/>
+                            <line x1="12" x2="12" y1="19" y2="22"/>
+                        </svg>
+                    </div>
+                    <div class="voice-status" id="voice-status-label">Agent Standby</div>
+                    <p style="font-size: 0.8rem; color: var(--ink-secondary);">Click the microphone to begin talking to the Handlit auditor. Ensure microphone access is allowed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Props / Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="features-title">SaaS systems structured for speed and <span class="ghost">precision</span>.</h2>
+            </div>
+            <div class="features-grid">
+                
+                <!-- Card 1: Telemetry Typewriter -->
+                <div class="feature-card" id="card-telemetry">
+                    <div class="feature-tag">// Telemetry Audit</div>
+                    <h3>Automate the Manual</h3>
+                    <p>I design lightweight, self-testing n8n workflows that clean, route, and transform your data. Out of your head, into code.</p>
+                    <div class="micro-ui-container">
+                        <div class="typewriter-feed" id="typewriter-container">
+                            <div><span class="pulse-dot"></span><span style="color:var(--ink-muted);">[SYSTEM] READY</span></div>
+                            <div id="typewriter-text" style="color: var(--accent-turquoise); font-family: var(--font-mono); margin-top:0.25rem;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Diagnostic Shuffler -->
+                <div class="feature-card" id="card-shuffler">
+                    <div class="feature-tag">// Diagnostic Shuffler</div>
+                    <h3>Build Custom Operators</h3>
+                    <p>Tailored AI agents trained to handle your brand voice, automate customer audits, and draft high-converting proposals on-brand.</p>
+                    <div class="micro-ui-container">
+                        <div class="shuffler-stack" id="shuffler-container">
+                            <div class="shuffler-item">
+                                <span class="shuffler-item-title">// PIPELINE 01</span>
+                                <span class="shuffler-item-desc">Brand Voice Sync</span>
+                            </div>
+                            <div class="shuffler-item">
+                                <span class="shuffler-item-title">// PIPELINE 02</span>
+                                <span class="shuffler-item-desc">Email Classifier</span>
+                            </div>
+                            <div class="shuffler-item">
+                                <span class="shuffler-item-title">// PIPELINE 03</span>
+                                <span class="shuffler-item-desc">Lead Scraper Agent</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Scheduler Grid -->
+                <div class="feature-card" id="card-scheduler">
+                    <div class="feature-tag">// Protocol Scheduler</div>
+                    <h3>Structure the AI OS</h3>
+                    <p>A unified company brain merging Obsidian context, API workflows, and local LLMs to future-proof your business operations.</p>
+                    <div class="micro-ui-container">
+                        <div class="scheduler-grid" id="scheduler-container">
+                            <div class="scheduler-day">S</div>
+                            <div class="scheduler-day active">M</div>
+                            <div class="scheduler-day">T</div>
+                            <div class="scheduler-day active">W</div>
+                            <div class="scheduler-day">T</div>
+                            <div class="scheduler-day active">F</div>
+                            <div class="scheduler-day">S</div>
+                            <div class="scheduler-day">S</div>
+                            <div class="scheduler-day active">M</div>
+                            <div class="scheduler-day">T</div>
+                            <div class="scheduler-day active">W</div>
+                            <div class="scheduler-day">T</div>
+                            <div class="scheduler-day active">F</div>
+                            <div class="scheduler-day">S</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section id="case" class="case-study">
+        <div class="container">
+            <div class="case-grid" style="margin-bottom: 6rem;">
+                <div>
+                    <div class="case-tag">Case Study 02</div>
+                    <h2 id="case2-title">An AI lead engine that answers before you can <span class="ghost">blink</span>.</h2>
+                    <p class="case-desc">Speed-to-Lead: scraped or inbound leads get scored 1-10 by Claude, answered in my brand voice, routed hot or nurture, and logged to a CRM before any send fires — built on self-hosted n8n, tested on my own pipeline first. Includes a live interactive demo.</p>
+                    <a href="case-study-speed-to-lead.html" class="btn btn-outline" style="margin-left: 0;" id="case2-cta">Open the Case Study + Demo</a>
+                </div>
+                <div class="case-results-card">
+                    <div class="bracketed">
+                        <h3 style="margin-bottom: 0.5rem;">The Build <span class="ghost">Target</span></h3>
+                        <p style="color: var(--ink-secondary); font-size: 0.9rem; margin-bottom: 2rem;">Set before the first node was wired.</p>
+                        <div class="case-metrics">
+                            <div class="metric-box">
+                                <div class="metric-value">&lt;60s</div>
+                                <div class="metric-label">Lead to reply</div>
+                            </div>
+                            <div class="metric-box">
+                                <div class="metric-value">24/7</div>
+                                <div class="metric-label">No human on call</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="case-grid">
+                <div>
+                    <div class="case-tag">Case Study 01</div>
+                    <h2 id="case-title">Ops audit and menu automation for local <span class="ghost">restaurant</span>.</h2>
+                    <p class="case-desc">How I took Kuya Kok's restaurant operations from messy messaging threads and manual dispatching to an automated ordering platform. Built to function under strict physical constraints.</p>
+                    <a href="#audit" class="btn btn-outline" style="margin-left: 0;" id="case-cta">Read Case Details</a>
+                </div>
+                <div class="case-results-card">
+                    <div class="bracketed">
+                        <h3 style="margin-bottom: 0.5rem;" id="case-outcome-title">The Shipped <span class="ghost">Output</span></h3>
+                        <p style="color: var(--ink-secondary); font-size: 0.9rem; margin-bottom: 2rem;">Replacing manual overhead with clean, programmatic structures.</p>
+                        <div class="case-metrics">
+                            <div class="metric-box">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Automated</div>
+                            </div>
+                            <div class="metric-box">
+                                <div class="metric-value">0</div>
+                                <div class="metric-label">Manual Mistakes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <p id="copyright-text">&copy; 2026 Handlit. Dispatches from the middle of figuring it out.</p>
+                </div>
+                <div class="footer-branding">
+                    <div class="status-badge">
+                        <div class="status-dot"></div>
+                        <span>Systems Operational</span>
+                    </div>
+                    <span style="font-family: var(--font-mono); color: var(--accent-turquoise);" id="footer-sig">built by mid-voyage</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme and interactive UI Scripting -->
+    <script>
+        // --- Theme Selector Logic ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlDoc = document.documentElement;
+
+        // Load saved theme or default to dark
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        htmlDoc.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlDoc.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            htmlDoc.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'light') {
+                // Moon Icon
+                themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+            } else {
+                // Sun Icon
+                themeIcon.innerHTML = `
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                `;
+            }
+        }
+
+        // --- Interactive Telemetry Typewriter UI ---
+        const logs = [
+            "INITIALIZING AUDIT SYSTEM...",
+            "SCANNING FOR OPERATIONAL WASTES...",
+            "n8n PIPELINE TRIGGERED...",
+            "OBSIDIAN VAULT CONTEXT RESOLVED...",
+            "SUCCESS: ZERO MANUAL OVERHEAD CAPTURED."
+        ];
+        let logIndex = 0;
+        let charIndex = 0;
+        const textContainer = document.getElementById('typewriter-text');
+        
+        function typeLog() {
+            if (logIndex >= logs.length) {
+                logIndex = 0;
+            }
+            const currentText = logs[logIndex];
+            if (charIndex <= currentText.length) {
+                textContainer.innerHTML = currentText.substring(0, charIndex) + "_";
+                charIndex++;
+                setTimeout(typeLog, 80);
+            } else {
+                // Pause and clear for the next log
+                setTimeout(() => {
+                    charIndex = 0;
+                    logIndex++;
+                    typeLog();
+                }, 2000);
+            }
+        }
+        typeLog();
+
+        // --- Interactive Shuffler stack ---
+        const shufflerItems = Array.from(document.querySelectorAll('.shuffler-item'));
+        function shuffleStack() {
+            // Cycle classes/positions
+            const first = shufflerItems.shift();
+            shufflerItems.push(first);
+            
+            shufflerItems.forEach((item, index) => {
+                if (index === 0) {
+                    item.style.transform = "translateY(-12px) scale(0.9)";
+                    item.style.zIndex = "10";
+                    item.style.opacity = "0.5";
+                    item.style.borderColor = "var(--border-light)";
+                } else if (index === 1) {
+                    item.style.transform = "translateY(0) scale(0.95)";
+                    item.style.zIndex = "20";
+                    item.style.opacity = "0.8";
+                    item.style.borderColor = "var(--border-light)";
+                } else {
+                    item.style.transform = "translateY(12px) scale(1)";
+                    item.style.zIndex = "30";
+                    item.style.opacity = "1";
+                    item.style.borderColor = "var(--accent-turquoise)";
+                }
+            });
+        }
+        setInterval(shuffleStack, 3000);
+
+        // --- Interactive Voice Widget Simulation ---
+        const voicePulse = document.getElementById('voice-pulse-btn');
+        const voiceStatus = document.getElementById('voice-status-label');
+        let isRecording = false;
+
+        voicePulse.addEventListener('click', () => {
+            isRecording = !isRecording;
+            if (isRecording) {
+                voiceStatus.textContent = "LISTENING...";
+                voiceStatus.style.color = "#E07A61"; // Warning/Active Color
+                voicePulse.style.animation = "pulse-ring 1s infinite";
+            } else {
+                voiceStatus.textContent = "Agent Standby";
+                voiceStatus.style.color = "var(--accent-turquoise)";
+                voicePulse.style.animation = "pulse-ring 2.2s infinite";
+            }
+        });
+    </script>
+</body>
+</html>

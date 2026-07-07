@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<!-- @dsCard group="UI Kit - Landing" name="Speed-to-Lead Case Study" subtitle="Full case-study page with interactive lead-qualifier demo" viewport="1280x900" -->
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Case study: Speed-to-Lead — an AI lead capture, qualification, and routing engine built on n8n and Claude. Every lead scored, answered, and logged in under a minute.">
+    <title>Handlit — Case Study: Speed-to-Lead AI Qualifier</title>
+
+    <!-- Google Fonts (same stack as index.html) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* --- Dark Theme (Default handlit) --- */
+            --bg-base: #18171A;
+            --bg-surface: #201F22;
+            --bg-elevated: #2A292D;
+            --ink-primary: #F0EDE7;
+            --ink-secondary: #A8A49C;
+            --ink-muted: #8B8784;
+            --accent-turquoise: #4ECDC4;
+            --accent-hover: #3dbab1;
+            --accent-warning: #E07A61;
+            --border-subtle: rgba(240, 237, 231, 0.08);
+            --border-light: rgba(240, 237, 231, 0.14);
+            --border-medium: rgba(240, 237, 231, 0.24);
+
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-serif: 'DM Serif Display', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --r-sm: 4px;
+            --r-md: 8px;
+            --r-lg: 16px;
+
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-base: #EDEAE3;
+            --bg-surface: #F5F2EB;
+            --bg-elevated: #FAF8F4;
+            --ink-primary: #18171A;
+            --ink-secondary: #5A5855;
+            --ink-muted: #9B978F;
+            --accent-turquoise: #46bbb7;
+            --accent-hover: #3ca39f;
+            --accent-warning: #C85A3C;
+            --border-subtle: rgba(24, 23, 26, 0.08);
+            --border-light: rgba(24, 23, 26, 0.14);
+            --border-medium: rgba(24, 23, 26, 0.24);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--ink-primary);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Noise texture + drafting lines (brand structural materiality) */
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            opacity: 0.035; z-index: 9999; pointer-events: none;
+        }
+        .grid-lines {
+            position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+            width: 100%; max-width: 1200px; height: 100vh;
+            display: flex; justify-content: space-between;
+            pointer-events: none; z-index: 1; opacity: 0.4;
+        }
+        .grid-line { width: 1px; height: 100%; background-color: var(--border-subtle); }
+
+        .ghost {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-style: italic;
+            color: var(--accent-turquoise);
+        }
+
+        .container {
+            position: relative; max-width: 1100px; margin: 0 auto;
+            padding: 0 2.5rem; z-index: 2;
+        }
+
+        /* Nav island (same pattern as index.html) */
+        header {
+            position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%);
+            width: calc(100% - 3rem); max-width: 1100px; z-index: 1000;
+        }
+        .nav-island {
+            background-color: rgba(32, 31, 34, 0.45);
+            border: 1px solid var(--border-subtle);
+            border-radius: 99px;
+            padding: 0.75rem 1.75rem;
+            display: flex; justify-content: space-between; align-items: center;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        }
+        [data-theme="light"] .nav-island { background-color: rgba(245, 242, 235, 0.65); }
+        .logo-container { display: flex; align-items: center; height: 24px; }
+        .logo-img { height: 24px; width: auto; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+        .nav-links a {
+            color: var(--ink-secondary); text-decoration: none;
+            font-size: 0.85rem; font-family: var(--font-mono);
+            text-transform: uppercase; letter-spacing: 0.05em;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--ink-primary); transform: translateY(-1px); }
+        .theme-toggle-btn {
+            background: none; border: none; cursor: pointer;
+            color: var(--ink-secondary); display: flex; align-items: center;
+            justify-content: center; padding: 0.35rem; border-radius: 50%;
+            transition: var(--transition);
+        }
+        .theme-toggle-btn:hover { color: var(--ink-primary); background-color: var(--border-subtle); }
+
+        /* Hero */
+        .hero {
+            padding: 12rem 0 5rem;
+            position: relative;
+        }
+        .hero-glow {
+            position: absolute; top: 20%; right: 5%;
+            width: 480px; height: 480px;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.06) 0%, rgba(24, 23, 26, 0) 70%);
+            pointer-events: none; z-index: 1;
+        }
+        .case-tag {
+            font-family: var(--font-mono); font-size: 0.8rem;
+            color: var(--accent-turquoise);
+            text-transform: uppercase; letter-spacing: 0.15em;
+            margin-bottom: 1.25rem;
+        }
+        h1 {
+            font-family: var(--font-display);
+            font-size: 3.25rem; font-weight: 800;
+            line-height: 1.15; letter-spacing: -0.04em;
+            margin-bottom: 1.75rem; max-width: 820px;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem; color: var(--ink-secondary);
+            max-width: 640px; margin-bottom: 2.5rem;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: 2rem; font-weight: 800;
+            letter-spacing: -0.03em; margin-bottom: 1.25rem;
+        }
+        h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem; font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        section { padding: 4.5rem 0; }
+        section + section { border-top: 1px solid var(--border-subtle); }
+
+        .section-kicker {
+            font-family: var(--font-mono); font-size: 0.75rem;
+            color: var(--accent-turquoise);
+            text-transform: uppercase; letter-spacing: 0.12em;
+            margin-bottom: 1rem;
+        }
+        .lede {
+            color: var(--ink-secondary); font-size: 1.05rem;
+            max-width: 680px; margin-bottom: 2.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            position: relative; display: inline-flex; align-items: center; justify-content: center;
+            background-color: var(--accent-turquoise); color: var(--bg-base);
+            padding: 0.85rem 1.85rem; border-radius: var(--r-sm);
+            font-weight: 700; text-decoration: none;
+            border: 1px solid var(--accent-turquoise);
+            font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.02em;
+            cursor: pointer; transition: var(--transition); z-index: 1;
+        }
+        .btn:hover {
+            transform: scale(1.03) translateY(-1px);
+            box-shadow: 0 4px 20px rgba(78, 205, 196, 0.15);
+        }
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--border-medium);
+            color: var(--ink-primary);
+        }
+        .btn-outline:hover { background-color: var(--border-subtle); border-color: var(--ink-primary); }
+
+        /* Corner-bracket cards */
+        .bracketed { position: relative; padding: 1rem; }
+        .bracketed::before, .bracketed::after {
+            content: ""; position: absolute; width: 8px; height: 8px;
+            border-color: var(--accent-turquoise); border-style: solid;
+        }
+        .bracketed::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+        .bracketed::after  { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+        /* Metric strip */
+        .metric-strip {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem; margin-top: 1rem;
+        }
+        .metric-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--r-md);
+            padding: 1.75rem 1.5rem;
+        }
+        .metric-value {
+            font-family: var(--font-mono); font-size: 2.2rem; font-weight: 800;
+            color: var(--ink-primary); line-height: 1; margin-bottom: 0.5rem;
+        }
+        .metric-value .unit { font-size: 1rem; color: var(--ink-muted); }
+        .metric-label {
+            font-size: 0.75rem; color: var(--ink-muted);
+            font-family: var(--font-mono);
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+
+        /* Problem section two-col */
+        .two-col {
+            display: grid; grid-template-columns: 1.1fr 1fr;
+            gap: 4rem; align-items: start;
+        }
+        .problem-list { list-style: none; margin-top: 0.5rem; }
+        .problem-list li {
+            position: relative; padding-left: 1.75rem; margin-bottom: 1rem;
+            color: var(--ink-primary); font-size: 0.95rem;
+        }
+        .problem-list li::before {
+            content: "→"; position: absolute; left: 0;
+            color: var(--accent-warning); font-family: var(--font-mono);
+        }
+
+        /* Pipeline diagram */
+        .pipeline {
+            display: flex; flex-direction: column; gap: 0;
+            max-width: 780px; margin-top: 1rem;
+        }
+        .pipe-node {
+            display: grid; grid-template-columns: 52px 1fr;
+            gap: 1.25rem; align-items: start;
+            position: relative; padding-bottom: 2rem;
+        }
+        .pipe-node:last-child { padding-bottom: 0; }
+        .pipe-node::before {
+            content: ""; position: absolute; left: 25px; top: 52px; bottom: 0;
+            width: 1px; background-color: var(--border-light);
+        }
+        .pipe-node:last-child::before { display: none; }
+        .pipe-icon {
+            width: 52px; height: 52px; flex-shrink: 0;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--r-md);
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;
+            color: var(--accent-turquoise);
+            position: relative; z-index: 2;
+        }
+        .pipe-node.branch .pipe-icon { border-color: var(--accent-turquoise); }
+        .pipe-title { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-turquoise); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+        .pipe-desc { color: var(--ink-secondary); font-size: 0.92rem; max-width: 600px; }
+        .pipe-desc strong { color: var(--ink-primary); font-weight: 500; }
+
+        /* Branch split visual */
+        .branch-split {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+            margin: 0.75rem 0 0 0;
+        }
+        .branch-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--r-md);
+            padding: 1.25rem;
+        }
+        .branch-card.hot { border-color: rgba(78, 205, 196, 0.5); }
+        .branch-card .branch-label {
+            font-family: var(--font-mono); font-size: 0.7rem;
+            text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem;
+        }
+        .branch-card.hot .branch-label { color: var(--accent-turquoise); }
+        .branch-card.nurture .branch-label { color: var(--accent-warning); }
+        .branch-card p { font-size: 0.85rem; color: var(--ink-secondary); }
+
+        /* Live demo widget */
+        .demo-shell {
+            display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--r-lg);
+            padding: 2.5rem;
+        }
+        .demo-form label {
+            display: block; font-family: var(--font-mono); font-size: 0.72rem;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--ink-muted); margin: 1.1rem 0 0.35rem;
+        }
+        .demo-form input, .demo-form select, .demo-form textarea {
+            width: 100%;
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-light);
+            border-radius: var(--r-sm);
+            color: var(--ink-primary);
+            font-family: var(--font-body); font-size: 0.9rem;
+            padding: 0.65rem 0.8rem;
+            outline: none; transition: var(--transition);
+        }
+        .demo-form input:focus, .demo-form select:focus, .demo-form textarea:focus {
+            border-color: var(--accent-turquoise);
+        }
+        .demo-form textarea { resize: vertical; min-height: 72px; }
+        .demo-form .btn { margin-top: 1.5rem; width: 100%; }
+
+        .demo-console {
+            background-color: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--r-md);
+            padding: 1.25rem;
+            font-family: var(--font-mono); font-size: 0.78rem;
+            color: var(--ink-primary);
+            min-height: 340px;
+            display: flex; flex-direction: column;
+        }
+        [data-theme="light"] .demo-console { background-color: rgba(0, 0, 0, 0.04); }
+        .console-header {
+            display: flex; align-items: center; gap: 0.5rem;
+            color: var(--ink-muted); font-size: 0.7rem;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 0.75rem; margin-bottom: 0.75rem;
+        }
+        .pulse-dot {
+            display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+            background-color: var(--accent-turquoise);
+            animation: pulse-dot-anim 1.5s infinite;
+        }
+        @keyframes pulse-dot-anim { 0% {opacity:0.3;} 50% {opacity:1;} 100% {opacity:0.3;} }
+        #console-log { flex: 1; overflow-y: auto; }
+        #console-log div { margin-bottom: 0.45rem; }
+        .log-time { color: var(--ink-muted); margin-right: 0.5rem; }
+        .log-ok { color: var(--accent-turquoise); }
+        .log-warn { color: var(--accent-warning); }
+        .verdict {
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 0.75rem; padding-top: 0.9rem;
+            display: none;
+        }
+        .verdict .score {
+            font-size: 1.9rem; font-weight: 800; line-height: 1;
+            font-family: var(--font-mono);
+        }
+        .verdict .route-label {
+            font-family: var(--font-mono); font-size: 0.7rem;
+            text-transform: uppercase; letter-spacing: 0.1em;
+        }
+        .demo-note {
+            font-size: 0.8rem; color: var(--ink-muted); margin-top: 1.25rem; max-width: 720px;
+        }
+
+        /* Stack table */
+        .stack-table {
+            width: 100%; border-collapse: collapse; margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        .stack-table th {
+            text-align: left; font-family: var(--font-mono); font-size: 0.72rem;
+            text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--ink-muted); font-weight: 500;
+            padding: 0.6rem 1rem 0.6rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .stack-table td {
+            padding: 0.75rem 1rem 0.75rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--ink-secondary); vertical-align: top;
+        }
+        .stack-table td:first-child { color: var(--ink-primary); font-weight: 500; white-space: nowrap; }
+        .stack-table .cost { font-family: var(--font-mono); color: var(--accent-turquoise); white-space: nowrap; }
+
+        /* Honesty / status card */
+        .status-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--accent-warning);
+            border-radius: var(--r-md);
+            padding: 1.75rem 2rem;
+            max-width: 780px;
+        }
+        .status-card p { color: var(--ink-secondary); font-size: 0.92rem; }
+        .status-card p strong { color: var(--ink-primary); font-weight: 500; }
+
+        /* CTA */
+        .cta-block { text-align: center; padding: 2rem 0 1rem; }
+        .cta-block h2 { margin-bottom: 1rem; }
+        .cta-block p { color: var(--ink-secondary); max-width: 520px; margin: 0 auto 2rem; }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-subtle);
+            color: var(--ink-muted); font-size: 0.85rem;
+        }
+        .footer-grid { display: flex; justify-content: space-between; align-items: center; }
+        .status-badge {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-family: var(--font-mono); font-size: 0.75rem;
+            color: var(--ink-secondary);
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .status-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background-color: var(--accent-turquoise);
+            box-shadow: 0 0 8px var(--accent-turquoise);
+            animation: status-pulse 2s infinite;
+        }
+        @keyframes status-pulse {
+            0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; }
+        }
+
+        @media (max-width: 900px) {
+            .two-col, .demo-shell, .metric-strip, .branch-split { grid-template-columns: 1fr; }
+            .metric-strip { grid-template-columns: 1fr 1fr; }
+            h1 { font-size: 2.4rem; }
+            .hero { padding-top: 9rem; }
+            header { width: 100%; top: 0; }
+            .nav-island { border-radius: 0; border-width: 0 0 1px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-lines">
+        <div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div>
+    </div>
+
+    <svg class="noise-overlay" xmlns="http://www.w3.org/2000/svg">
+        <filter id="noise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.07 0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#noise)"/>
+    </svg>
+
+    <header>
+        <div class="nav-island">
+            <div class="logo-container">
+                <object data="logo.svg" type="image/svg+xml" class="logo-img">
+                    <span style="font-weight:800; color:var(--accent-turquoise);">handlit</span>
+                </object>
+            </div>
+            <div class="nav-actions" style="display:flex; align-items:center; gap:1.5rem;">
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#system">System</a></li>
+                        <li><a href="#demo">Demo</a></li>
+                        <li><a href="#stack">Stack</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+                    <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" style="border-top:none;">
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="case-tag">Case Study 02 // Lead Engine</div>
+            <h1>Every lead answered, scored, and logged before a human could <span class="ghost">blink</span>.</h1>
+            <p class="hero-subtitle">Speed-to-Lead is an AI lead capture and qualification engine I built and run on my own infrastructure: a scraped or inbound lead hits a form, Claude scores it 1-10 and drafts the reply in my voice, and the system routes hot leads to instant email plus a Telegram alert — with the CRM write happening first, so no lead is ever lost to a failed send.</p>
+            <div style="display:flex; gap:1rem;">
+                <a href="#demo" class="btn">Run the Demo</a>
+                <a href="#system" class="btn btn-outline">See the Architecture</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section>
+        <div class="container">
+            <div class="two-col">
+                <div>
+                    <div class="section-kicker">// The Problem</div>
+                    <h2>The first responder usually <span class="ghost">wins</span>.</h2>
+                    <p class="lede">Most small operations lose leads in the gap between "a prospect filled the form" and "someone finally replied." Scraped lead lists make it worse: hundreds of names, no triage, no follow-up discipline.</p>
+                    <ul class="problem-list">
+                        <li>Leads arrive at 2AM; replies go out at 2PM — the prospect already booked elsewhere</li>
+                        <li>Scraped lists get bulk-blasted or ignored, because nobody wants to hand-qualify 300 rows</li>
+                        <li>Follow-up lives in someone's head, so a busy week silently drops the pipeline to zero</li>
+                        <li>The CRM (if there is one) gets updated after the fact, or never</li>
+                    </ul>
+                </div>
+                <div class="case-results-card" style="background-color:var(--bg-surface); border:1px solid var(--border-light); border-radius:var(--r-lg); padding:2.5rem;">
+                    <div class="bracketed">
+                        <h3>What "handled" looks <span class="ghost">like</span></h3>
+                        <p style="color:var(--ink-secondary); font-size:0.9rem; margin-bottom:1.5rem;">The build target I set before writing a single node:</p>
+                        <div class="metric-strip" style="grid-template-columns:1fr 1fr;">
+                            <div class="metric-box" style="background:transparent; border-color:var(--border-subtle);">
+                                <div class="metric-value">&lt;60<span class="unit">s</span></div>
+                                <div class="metric-label">Lead to reply</div>
+                            </div>
+                            <div class="metric-box" style="background:transparent; border-color:var(--border-subtle);">
+                                <div class="metric-value">24/7</div>
+                                <div class="metric-label">No human on call</div>
+                            </div>
+                            <div class="metric-box" style="background:transparent; border-color:var(--border-subtle);">
+                                <div class="metric-value">100%</div>
+                                <div class="metric-label">Leads logged to CRM</div>
+                            </div>
+                            <div class="metric-box" style="background:transparent; border-color:var(--border-subtle);">
+                                <div class="metric-value">0</div>
+                                <div class="metric-label">Lost to failed sends</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System architecture -->
+    <section id="system">
+        <div class="container">
+            <div class="section-kicker">// The System</div>
+            <h2>Nine nodes, one <span class="ghost">pipeline</span>.</h2>
+            <p class="lede">Built on self-hosted n8n with Claude as the qualification brain. Adapted from a real-estate lead qualification blueprint in my own research vault, then rebuilt for the general SMB case. The ordering is deliberate: the CRM write fires before any outbound send, so a failed email or Telegram outage can never lose the lead itself.</p>
+
+            <div class="pipeline">
+                <div class="pipe-node">
+                    <div class="pipe-icon">01</div>
+                    <div>
+                        <div class="pipe-title">Capture — Form Trigger</div>
+                        <p class="pipe-desc">A hosted lead form (or a scraper feeding the same endpoint) drops every new prospect into the pipeline: name, contact, need, budget signal, timeline.</p>
+                    </div>
+                </div>
+                <div class="pipe-node">
+                    <div class="pipe-icon">02</div>
+                    <div>
+                        <div class="pipe-title">Qualify — Claude scores 1-10</div>
+                        <p class="pipe-desc">Claude (Haiku — fast and cheap) reads the submission against my qualification rubric, returns a <strong>score from 1 to 10</strong>, and drafts the reply in my brand voice — not a template with a first-name token.</p>
+                    </div>
+                </div>
+                <div class="pipe-node">
+                    <div class="pipe-icon">03</div>
+                    <div>
+                        <div class="pipe-title">Log first — Data Table CRM</div>
+                        <p class="pipe-desc">The lead, score, and drafted reply are written to the built-in "leads" data table <strong>before anything is sent</strong>. This is the no-lost-leads guarantee.</p>
+                    </div>
+                </div>
+                <div class="pipe-node branch">
+                    <div class="pipe-icon">IF</div>
+                    <div>
+                        <div class="pipe-title">Route — score threshold at 7</div>
+                        <div class="branch-split">
+                            <div class="branch-card hot">
+                                <div class="branch-label">Score &ge; 7 — Hot</div>
+                                <p>Instant personalized email to the prospect + a Telegram alert to my phone with the score and the draft, so a human can jump in while the lead is still warm.</p>
+                            </div>
+                            <div class="branch-card nurture">
+                                <div class="branch-label">Score &lt; 7 — Nurture</div>
+                                <p>A softer email keeps the conversation open without burning attention on low-intent leads. They stay in the CRM for follow-up sequencing.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive demo -->
+    <section id="demo">
+        <div class="container">
+            <div class="section-kicker">// Interactive Demo</div>
+            <h2>Submit a fake lead. Watch it get <span class="ghost">handled</span>.</h2>
+            <p class="lede">This is a browser-side simulation of the live pipeline — same scoring rubric shape, same routing logic, no real messages sent. Try a big-budget urgent lead, then a vague tire-kicker, and watch the route change.</p>
+
+            <div class="demo-shell">
+                <form class="demo-form" id="lead-form" autocomplete="off">
+                    <label for="f-name">Name</label>
+                    <input id="f-name" type="text" placeholder="Maria Santos" required>
+
+                    <label for="f-business">Business type</label>
+                    <select id="f-business">
+                        <option value="restaurant">Restaurant / food service</option>
+                        <option value="farm">Farm / agritourism</option>
+                        <option value="services">Professional services</option>
+                        <option value="creative">Creative / studio</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <label for="f-budget">Budget signal</label>
+                    <select id="f-budget">
+                        <option value="3">Ready to invest (defined budget)</option>
+                        <option value="2">Exploring options (some budget)</option>
+                        <option value="1">Just curious (no budget yet)</option>
+                    </select>
+
+                    <label for="f-timeline">Timeline</label>
+                    <select id="f-timeline">
+                        <option value="3">This month</option>
+                        <option value="2">This quarter</option>
+                        <option value="1">Someday / not sure</option>
+                    </select>
+
+                    <label for="f-need">What needs handling?</label>
+                    <textarea id="f-need" placeholder="Orders come in on three apps and get retyped by hand into a notebook..."></textarea>
+
+                    <button type="submit" class="btn" id="demo-submit">Qualify This Lead</button>
+                </form>
+
+                <div class="demo-console">
+                    <div class="console-header">
+                        <span class="pulse-dot"></span>
+                        <span>speed-to-lead // execution log</span>
+                    </div>
+                    <div id="console-log">
+                        <div><span class="log-time">[SYS]</span><span style="color:var(--ink-muted);">Pipeline armed. Waiting for a lead...</span></div>
+                    </div>
+                    <div class="verdict" id="verdict">
+                        <div style="display:flex; align-items:baseline; gap:1rem;">
+                            <span class="score" id="verdict-score">-</span>
+                            <span class="route-label" id="verdict-route">-</span>
+                        </div>
+                        <p id="verdict-note" style="font-size:0.8rem; color:var(--ink-secondary); margin-top:0.5rem;"></p>
+                    </div>
+                </div>
+            </div>
+            <p class="demo-note">In the production workflow this scoring is done by Claude against a written rubric, the reply is drafted in my voice, and both are logged to the CRM data table before the send fires. The demo mirrors the routing math only.</p>
+        </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack">
+        <div class="container">
+            <div class="section-kicker">// The Stack</div>
+            <h2>Built lean, owned <span class="ghost">outright</span>.</h2>
+            <p class="lede">No per-seat SaaS stack, no vendor lock-in. Everything except the LLM API runs self-hosted.</p>
+            <table class="stack-table">
+                <thead>
+                    <tr><th>Component</th><th>Role</th><th>Cost</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>n8n (self-hosted, Docker)</td><td>Workflow engine — 9 nodes, validated 25/25 expressions clean</td><td class="cost">$0</td></tr>
+                    <tr><td>Claude Haiku API</td><td>Lead scoring + on-voice reply drafting</td><td class="cost">cents per lead</td></tr>
+                    <tr><td>n8n Data Tables</td><td>Built-in CRM ledger ("leads") — no external CRM subscription</td><td class="cost">$0</td></tr>
+                    <tr><td>Telegram Bot API</td><td>Hot-lead push alert to my phone</td><td class="cost">$0</td></tr>
+                    <tr><td>SMTP (Gmail)</td><td>Outbound replies, hot and nurture paths</td><td class="cost">$0</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Honest status -->
+    <section>
+        <div class="container">
+            <div class="section-kicker">// Where It Stands</div>
+            <h2>Tested on myself <span class="ghost">first</span>.</h2>
+            <div class="status-card">
+                <p><strong>This is a working portfolio build, not a client invoice dressed up as a case study.</strong> The pipeline is built and validated on my own infrastructure — the same system I'm using to qualify my own inbound leads. That's the handlit rule: nothing gets offered to a client that I haven't run on my own pain points first. When client deployments go live, their numbers get reported here with permission, and real names stay private.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section>
+        <div class="container">
+            <div class="cta-block">
+                <h2>Want your leads <span class="ghost">handled</span>?</h2>
+                <p>If leads are sitting unanswered in a form inbox or a scraped list somewhere, this exact system deploys on your stack — self-hosted, no subscription pile.</p>
+                <a href="index.html#audit" class="btn">Start With an Audit</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <p>&copy; 2026 Handlit. Dispatches from the middle of figuring it out.</p>
+                </div>
+                <div style="display:flex; align-items:center; gap:1.5rem;">
+                    <div class="status-badge">
+                        <div class="status-dot"></div>
+                        <span>Systems Operational</span>
+                    </div>
+                    <span style="font-family:var(--font-mono); color:var(--accent-turquoise);">built by mid-voyage</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Theme toggle (same behavior as index.html, shared localStorage key) ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlDoc = document.documentElement;
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        htmlDoc.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const next = htmlDoc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            htmlDoc.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateThemeIcon(next);
+        });
+
+        function updateThemeIcon(theme) {
+            themeIcon.innerHTML = theme === 'light'
+                ? `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`
+                : `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`;
+        }
+
+        // --- Demo pipeline simulation ---
+        // Mirrors the production routing math only: weighted score from budget,
+        // timeline, and message specificity; threshold at 7 = hot.
+        const form = document.getElementById('lead-form');
+        const log = document.getElementById('console-log');
+        const verdict = document.getElementById('verdict');
+        const submitBtn = document.getElementById('demo-submit');
+
+        function addLog(text, cls, delay) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const now = new Date();
+                    const stamp = now.toTimeString().slice(0, 8);
+                    const row = document.createElement('div');
+                    row.innerHTML = `<span class="log-time">[${stamp}]</span><span class="${cls || ''}">${text}</span>`;
+                    log.appendChild(row);
+                    log.scrollTop = log.scrollHeight;
+                    resolve();
+                }, delay);
+            });
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing...';
+            verdict.style.display = 'none';
+            log.innerHTML = '';
+
+            const name = document.getElementById('f-name').value.trim() || 'Unnamed lead';
+            const budget = parseInt(document.getElementById('f-budget').value, 10);
+            const timeline = parseInt(document.getElementById('f-timeline').value, 10);
+            const need = document.getElementById('f-need').value.trim();
+
+            // Specificity: longer, concrete problem descriptions score higher (1-3)
+            const specificity = need.length > 120 ? 3 : need.length > 40 ? 2 : 1;
+            // Weighted 1-10 score, same shape as the production rubric
+            let score = Math.round((budget * 1.4 + timeline * 1.2 + specificity * 0.8) / 10.2 * 10);
+            score = Math.max(1, Math.min(10, score));
+            const hot = score >= 7;
+
+            await addLog(`FORM TRIGGER — lead received: ${name}`, '', 200);
+            await addLog('CLAUDE QUALIFIER — scoring against rubric...', '', 700);
+            await addLog(`SCORE RETURNED: ${score}/10 — reply drafted in brand voice`, 'log-ok', 1100);
+            await addLog('DATA TABLE "leads" — CRM row written (send has not fired yet)', 'log-ok', 800);
+            await addLog(`IF score >= 7 — evaluating: ${score} ${hot ? '>=' : '<'} 7`, '', 700);
+            if (hot) {
+                await addLog('ROUTE: HOT — instant email sent + Telegram alert pushed', 'log-ok', 800);
+            } else {
+                await addLog('ROUTE: NURTURE — softer email sent, lead held for follow-up', 'log-warn', 800);
+            }
+            await addLog('PIPELINE COMPLETE — 0 leads lost', 'log-ok', 600);
+
+            document.getElementById('verdict-score').textContent = score + '/10';
+            document.getElementById('verdict-score').style.color = hot ? 'var(--accent-turquoise)' : 'var(--accent-warning)';
+            document.getElementById('verdict-route').textContent = hot ? 'HOT — human notified' : 'NURTURE — kept warm';
+            document.getElementById('verdict-route').style.color = hot ? 'var(--accent-turquoise)' : 'var(--accent-warning)';
+            document.getElementById('verdict-note').textContent = hot
+                ? 'In production: the prospect already has a personalized reply, and my phone just buzzed with the draft.'
+                : 'In production: the lead got a warm, low-pressure reply and sits in the CRM for sequenced follow-up.';
+            verdict.style.display = 'block';
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Qualify This Lead';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Bracket Card + Metrics" subtitle="Corner-bracket data highlight with mono metric boxes" viewport="700x240" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 24px; }
+  .card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--r-lg); padding: 28px; max-width: 520px; }
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="bracketed">
+      <h3 style="margin:0 0 4px; font-size:1.1rem;">The Shipped <span class="ghost">Output</span></h3>
+      <p style="color:var(--ink-secondary); font-size:0.85rem; margin:0 0 6px;">Replacing manual overhead with programmatic structure.</p>
+      <div class="metrics">
+        <div><div class="metric-value">&lt;60s</div><div class="metric-label">Lead to reply</div></div>
+        <div><div class="metric-value">24/7</div><div class="metric-label">No human on call</div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
